@@ -2,38 +2,71 @@
   "author": "IoT Open",
   "licence": "MIT",
   "input": {
-	  "SE1": {
-		  "required": true,
-		  "name": "Include SE1",
-		  "description": "Include SE1 - Luleå",
-		  "type": "toggle",
-		  "true_value": "yes",
-		  "false_value": "no"
-	  },
-	  "SE2": {
-		  "required": true,
-		  "name": "Include SE2",
-		  "description": "Include SE2 - Sundsvall",
-		  "type": "toggle",
-		  "true_value": "yes",
-		  "false_value": "no"
-	  },
-	  "SE3": {
-		  "required": true,
-		  "name": "Include SE3",
-		  "description": "Include SE3 - Stockholm",
-		  "type": "toggle",
-		  "true_value": "yes",
-		  "false_value": "no"
-	  },
-	  "SE4": {
-		  "required": true,
-		  "name": "Include SE4",
-		  "description": "Include SE4 - Malmö",
-		  "type": "toggle",
-		  "true_value": "yes",
-		  "false_value": "no"
-	  }
+    "SE1": {
+      "required": true,
+      "name": "Include SE1",
+      "description": "Include SE1 - Luleå",
+      "type": "toggle",
+      "true_value": "yes",
+      "false_value": "no"
+    },
+    "SE2": {
+      "required": true,
+      "name": "Include SE2",
+      "description": "Include SE2 - Sundsvall",
+      "type": "toggle",
+      "true_value": "yes",
+      "false_value": "no"
+    },
+    "SE3": {
+      "required": true,
+      "name": "Include SE3",
+      "description": "Include SE3 - Stockholm",
+      "type": "toggle",
+      "true_value": "yes",
+      "false_value": "no"
+    },
+    "SE4": {
+      "required": true,
+      "name": "Include SE4",
+      "description": "Include SE4 - Malmö",
+      "type": "toggle",
+      "true_value": "yes",
+      "false_value": "no"
+    },
+    "source": {
+      "required": true,
+      "type": "option",
+      "name": "Source",
+      "description": "Where the prices are fetched from. elprisetjustnu.se has 15-minute prices, mgrey.se hourly averages. Both take the day-ahead prices from ENTSO-E.",
+      "values": {
+        "elprisetjustnu": "elprisetjustnu.se (15 minutes, recommended)",
+        "mgrey": "mgrey.se (hourly averages)"
+      },
+      "default": "elprisetjustnu"
+    },
+    "fallback": {
+      "required": true,
+      "type": "option",
+      "name": "Use the other source on errors",
+      "description": "When the chosen source does not answer, fetch the day from the other one. Prices that are not published yet are not fetched elsewhere.",
+      "values": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "default": "yes"
+    },
+    "current": {
+      "required": true,
+      "type": "option",
+      "name": "Publish the price right now",
+      "description": "Also publish the price of the current period on obj/spot/<area>/sek/now, with its own function, when a new period starts.",
+      "values": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "default": "yes"
+    }
   },
   "guide": [
     {
@@ -41,10 +74,20 @@
       "title": "Choose what area to include",
       "description": "Choose what area to include. You may choose more than one.",
       "input_fields": [
-		  "SE1",
-		  "SE2",
-		  "SE3",
-		  "SE4"
+        "SE1",
+        "SE2",
+        "SE3",
+        "SE4"
+      ]
+    },
+    {
+      "id": "stage_2",
+      "title": "Choose the source",
+      "description": "Choose where the prices come from and what to publish.",
+      "input_fields": [
+        "source",
+        "fallback",
+        "current"
       ]
     }
   ]
